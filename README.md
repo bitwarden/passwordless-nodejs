@@ -15,6 +15,17 @@ $ npm i @@passwordlessdev/passwordless-nodejs
 - Supported JavaScript modules: CommonJS, ES
 - Node.js 10 or newer
 
+## Development
+This repository uses [pnpm](https://pnpm.io), pinned through the `packageManager` field in `package.json`. Enable it with Corepack (Node.js 22 or newer):
+
+```bash
+corepack enable
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run lint
+pnpm test
+```
+
 ## Getting Started
 Follow the [Get started guide](https://docs.passwordless.dev/guide/get-started.html).
 

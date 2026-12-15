@@ -5,13 +5,14 @@
   "main": "src/index.ts",
   "types": "./lib/main.d.ts",
   "scripts": {
-    "build": "npx tsc",
+    "build": "pnpm exec tsc",
     "start": "node dist/src/index.js",
-    "dev": "concurrently \"npx tsc --watch\" \"nodemon -q dist/src/index.js\""
+    "dev": "concurrently \"pnpm exec tsc --watch\" \"nodemon -q dist/src/index.js\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "packageManager": "pnpm@12.21.0+sha512.66fd8278ee28935ce951792d34367ff3af5c432a2756445823029533835b8da529bbe0be5130afd56ed0713fb8789e47bad82d93bd5ae2fe54b15562d6276ef0",
   "dependencies": {
     "@passwordlessdev/passwordless-nodejs": "file:../../",
     "@types/dotenv": "^8.2.0",

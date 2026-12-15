@@ -9,16 +9,14 @@ on:
 permissions:
   contents: read
 
+env:
+  CI: true
+
 jobs:
   build:
     name: Build and Test
 
     runs-on: ubuntu-24.04
-
-    strategy:
-      matrix:
-        node-version: [18.x, 20.x, 22.x]
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
 
     steps:
     - name: Checkout Repo
@@ -26,20 +24,36 @@ jobs:
       with:
         persist-credentials: false
 
-    - name: Use Node.js ${{ matrix.node-version }}
+    - name: Use Node.js
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
-        node-version: ${{ matrix.node-version }}
-        cache: 'npm'
+        node-version-file: .nvmrc
 
-    - name: Restore dependencies
-      run: npm ci
+    - name: Enable Corepack
+      run: |
+        corepack enable
+        corepack prepare --activate
+
+    - name: Get pnpm store path
+      id: pnpm-store
+      run: echo "path=$(pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+    - name: Cache pnpm store
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.pnpm-store.outputs.path }}
+        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-pnpm-store-
+
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
 
     - name: Build
-      run: npm run build --if-present
+      run: pnpm run build
 
     - name: Lint
-      run: npm run lint
-      
+      run: pnpm run lint
+
     - name: Test
-      run: npm test
+      run: pnpm test
