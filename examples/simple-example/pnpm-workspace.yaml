@@ -4,3 +4,10 @@ allowBuilds:
   # Native SQLite binding: its install script downloads or compiles node_sqlite3.node.
   # Without it, `pnpm install` fails with ERR_PNPM_IGNORED_BUILDS.
   sqlite3: true
+
+overrides:
+  # Drop sqlite3's optional build-from-source fallback (node-gyp 8). It pulls in vulnerable
+  # tar 6, glob 7 and @tootallnate/once 1, and isn't needed where sqlite3 ships prebuilt binaries.
+  sqlite3>node-gyp: "-"
+  # sqlite3 5.x pins tar ^6, which is vulnerable. sqlite3 only uses tar when building from source.
+  sqlite3>tar: ^8.1.6
