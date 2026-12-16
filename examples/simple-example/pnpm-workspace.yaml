@@ -1,0 +1,6 @@
+# Scoped to this example only; it is an independent project with its own lockfile.
+# Dependency lifecycle scripts are denied by default. Allow only what is required:
+allowBuilds:
+  # Native SQLite binding: its install script downloads or compiles node_sqlite3.node.
+  # Without it, `pnpm install` fails with ERR_PNPM_IGNORED_BUILDS.
+  sqlite3: true

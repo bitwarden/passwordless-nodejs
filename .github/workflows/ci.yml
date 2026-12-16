@@ -18,16 +18,21 @@ jobs:
 
     runs-on: ubuntu-24.04
 
+    strategy:
+      matrix:
+        # Keep in sync with engines.node in package.json; .nvmrc is the default development version.
+        node-version: [18.x, 20.x, 22.x]
+
     steps:
     - name: Checkout Repo
       uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       with:
         persist-credentials: false
 
-    - name: Use Node.js
+    - name: Use Node.js ${{ matrix.node-version }}
       uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
-        node-version-file: .nvmrc
+        node-version: ${{ matrix.node-version }}
 
     - name: Enable Corepack
       run: |
@@ -42,9 +47,9 @@ jobs:
       uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ${{ steps.pnpm-store.outputs.path }}
-        key: ${{ runner.os }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
+        key: ${{ runner.os }}-node${{ matrix.node-version }}-pnpm-store-${{ hashFiles('pnpm-lock.yaml') }}
         restore-keys: |
-          ${{ runner.os }}-pnpm-store-
+          ${{ runner.os }}-node${{ matrix.node-version }}-pnpm-store-
 
     - name: Install dependencies
       run: pnpm install --frozen-lockfile

@@ -10,8 +10,9 @@ Please read the documentation here: https://docs.passwordless.dev
    - `index.html > YOUR_BACKEND_URL`: This is where your own backend lives (this node.js example)
    - `index.html > API_KEY`: Your public API key obtained from the administration console.
    - (optional) `index.html > PASSWORDLESS_API_URL`: The URL of your Passwordless instance if self-hosting.
-4. run `pnpm install` and `pnpm run build` in the repository root to build the passwordles-nodejs SDK.
-5. run `pnpm install` and start app with `pnpm run dev` in the sample app directory to spin up the sample to test with.
+4. run `corepack enable` once to activate the pnpm version pinned in `package.json` (on Node.js 25 and newer, first install Corepack with `npm install -g corepack`).
+5. run `pnpm install --frozen-lockfile` and `pnpm run build` in the repository root to build the passwordles-nodejs SDK.
+6. run `pnpm install --frozen-lockfile` and start app with `pnpm run dev` in the sample app directory to spin up the sample to test with.
 
 **Try online:** You can test this demo live at https://demo-backend.passwordless.dev/.
 

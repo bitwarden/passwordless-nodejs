@@ -16,7 +16,7 @@ $ npm i @@passwordlessdev/passwordless-nodejs
 - Node.js 10 or newer
 
 ## Development
-This repository uses [pnpm](https://pnpm.io), pinned through the `packageManager` field in `package.json`. Enable it with Corepack (Node.js 22 or newer):
+This repository uses [pnpm](https://pnpm.io), pinned through the `packageManager` field in `package.json`. Use the Node.js version in `.nvmrc` (currently 22) and enable pnpm with Corepack. Node.js 25 and newer no longer bundle Corepack, so on those versions install it first with `npm install -g corepack`.
 
 ```bash
 corepack enable
